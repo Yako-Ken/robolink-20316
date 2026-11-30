@@ -14,4 +14,4 @@ COPY --from=frontend-build /frontend/dist ./static
 RUN mkdir -p /app/uploads && chmod -R 777 /app
 
 EXPOSE 7860
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
