@@ -44,6 +44,11 @@ app.add_middleware(
 
 app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+
 app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(missions.router)
@@ -51,11 +56,20 @@ app.include_router(hazards.router)
 app.include_router(qr.router)
 app.include_router(ws.router)
 
-@app.get("/")
-def root():
-    return {
-        "project": "RoboLink 20316",
-        "team": ["Reem Ehab", "Mayar Amin", "Nourseen Ahmed"],
-        "school": "STEM Menofia Grade 12 (2026/2027)",
-        "status": "running",
-    }
+if STATIC_DIR.exists():
+    assets_dir = STATIC_DIR / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/")
+    def serve_spa():
+        return FileResponse(str(STATIC_DIR / "index.html"))
+else:
+    @app.get("/")
+    def root():
+        return {
+            "project": "RoboLink 20316",
+            "team": ["Reem Ehab", "Mayar Amin", "Nourseen Ahmed"],
+            "school": "STEM Menofia Grade 12 (2026/2027)",
+            "status": "running",
+        }
