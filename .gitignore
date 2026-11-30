@@ -8,6 +8,7 @@ venv/
 backend/uploads/*.jpg
 backend/uploads/*.png
 !backend/uploads/.gitkeep
+backend/static/
 
 # Frontend / Node
 frontend/node_modules/

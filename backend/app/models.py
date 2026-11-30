@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, Integer, String, DateTime, Text
+from sqlalchemy import Column, Integer, String, DateTime, Text, Float
 from .database import Base
 
 def utcnow():
@@ -61,3 +61,15 @@ class ChatSessionState(Base):
     draft_box_name = Column(String(64), nullable=True)
     draft_box_id = Column(String(32), nullable=True)
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class WarehouseMarker(Base):
+    __tablename__ = "warehouse_markers"
+
+    id = Column(Integer, primary_key=True, index=True)
+    code = Column(String(64), unique=True, index=True, nullable=False)
+    category = Column(String(16), nullable=False)  # SECTION | LINE | BOX
+    label = Column(String(120), nullable=False)
+    x = Column(Float, default=50.0)
+    y = Column(Float, default=50.0)
+    created_at = Column(DateTime(timezone=True), default=utcnow)

@@ -62,3 +62,12 @@ export interface Hazard {
   created_at: string;
   resolved_at?: string | null;
 }
+
+export interface WarehouseMarker {
+  id: number;
+  code: string;
+  category: 'SECTION' | 'LINE' | 'BOX';
+  label: string;
+  x: number;
+  y: number;
+}

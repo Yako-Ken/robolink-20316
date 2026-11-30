@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import UPLOAD_DIR
 from .database import Base, SessionLocal, engine
-from .routers import auth, chat, hazards, missions, qr, ws
+from .routers import auth, chat, hazards, markers, missions, qr, ws
 from .services.robot_manager import robot_manager
 
 async def heartbeat_watchdog():
@@ -53,6 +53,7 @@ app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(missions.router)
 app.include_router(hazards.router)
+app.include_router(markers.router)
 app.include_router(qr.router)
 app.include_router(ws.router)
 

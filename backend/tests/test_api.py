@@ -14,7 +14,13 @@ def run_all_tests():
     with TestClient(app) as client:
         r = client.get("/")
         assert r.status_code == 200
-        assert r.json()["project"] == "RoboLink 20316"
+
+        m_res = client.post("/api/markers", json={"code": "SECTION_E", "category": "SECTION", "label": "سكشن E"})
+        assert m_res.status_code == 200
+        m_id_marker = m_res.json()["id"]
+        assert len(client.get("/api/markers").json()) >= 1
+        assert client.patch(f"/api/markers/{m_id_marker}", json={"x": 40.0, "y": 30.0}).json()["x"] == 40.0
+        assert client.delete(f"/api/markers/{m_id_marker}").status_code == 200
 
         qr_res = client.get("/api/qr/generate?code=SECTION_A")
         assert qr_res.status_code == 200

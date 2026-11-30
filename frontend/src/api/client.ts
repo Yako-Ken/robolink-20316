@@ -53,4 +53,12 @@ export const api = {
   getHazards: () => request('/api/hazards'),
   resolveHazard: (hazardId: number) =>
     request(`/api/hazards/${hazardId}/resolve`, { method: 'POST' }),
+
+  getMarkers: () => request('/api/markers'),
+  createMarker: (body: { code: string; category: string; label: string; x?: number; y?: number }) =>
+    request('/api/markers', { method: 'POST', body: JSON.stringify(body) }),
+  updateMarker: (id: number, body: { x: number; y: number; label?: string }) =>
+    request(`/api/markers/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  deleteMarker: (id: number) =>
+    request(`/api/markers/${id}`, { method: 'DELETE' }),
 };

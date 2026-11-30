@@ -106,20 +106,22 @@ export function TopHeader({
             <span>{statusInfo.label}</span>
           </div>
 
-          <div
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-tech text-xs font-bold ${
-              lowBattery
-                ? 'border-red-400/50 bg-red-500/20 text-red-200 animate-pulse'
-                : 'border-sky-400/30 bg-sky-900/50 text-sky-100'
-            }`}
-          >
-            {lowBattery ? (
-              <BatteryLow className="h-4 w-4 text-red-300" />
-            ) : (
-              <BatteryCharging className="h-4 w-4 text-emerald-300" />
-            )}
-            <span>{telemetry.battery}%</span>
-          </div>
+          {telemetry.connected && (
+            <div
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-tech text-xs font-bold ${
+                lowBattery
+                  ? 'border-red-400/50 bg-red-500/20 text-red-200 animate-pulse'
+                  : 'border-sky-400/30 bg-sky-900/50 text-sky-100'
+              }`}
+            >
+              {lowBattery ? (
+                <BatteryLow className="h-4 w-4 text-red-300" />
+              ) : (
+                <BatteryCharging className="h-4 w-4 text-emerald-300" />
+              )}
+              <span>{telemetry.battery}%</span>
+            </div>
+          )}
 
           {telemetry.e_stop_active ? (
             <button

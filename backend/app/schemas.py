@@ -102,3 +102,29 @@ class RobotTelemetryOut(BaseModel):
     queued_count: int = 0
     e_stop_active: bool = False
     last_heartbeat_age_sec: Optional[float] = None
+
+
+class MarkerCreate(BaseModel):
+    code: str = Field(..., min_length=1, max_length=64)
+    category: str = Field(..., pattern="^(SECTION|LINE|BOX)$")
+    label: str = Field(..., min_length=1, max_length=120)
+    x: Optional[float] = None
+    y: Optional[float] = None
+
+
+class MarkerUpdate(BaseModel):
+    x: float
+    y: float
+    label: Optional[str] = None
+
+
+class MarkerOut(BaseModel):
+    id: int
+    code: str
+    category: str
+    label: str
+    x: float
+    y: float
+
+    class Config:
+        from_attributes = True

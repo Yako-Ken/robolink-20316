@@ -4,7 +4,7 @@ from typing import Any, List, Optional, Tuple
 from sqlalchemy.orm import Session
 
 from ..config import VALID_SECTIONS
-from ..models import ChatMessage, ChatSessionState, Hazard, Mission
+from ..models import ChatMessage, ChatSessionState, Hazard, Mission, WarehouseMarker
 from ..schemas import InputConfig, QuickReply
 from .robot_manager import robot_manager, serialize_chat_message
 
@@ -155,15 +155,20 @@ async def process_chat_turn(
         session.draft_box_name = None
         session.draft_box_id = None
         db.commit()
-        bot_text = "تمام! 📦 اكتب **السكشن** المطلوب (أو اختر من القائمة / تخطي):"
+        bot_text = "تمام! 📦 اكتب **السكشن** المطلوب (أو اختر من الأقسام المضافة / تخطي):"
+        sec_markers = db.query(WarehouseMarker).filter(WarehouseMarker.category == "SECTION").all()
         quick_replies = [
-            QuickReply(label="سكشن A", value="A", variant="primary"),
-            QuickReply(label="سكشن B", value="B", variant="primary"),
-            QuickReply(label="سكشن C", value="C", variant="primary"),
-            QuickReply(label="سكشن D", value="D", variant="primary"),
+            QuickReply(
+                label=m.label,
+                value=m.code.replace("SECTION_", "", 1) if m.code.startswith("SECTION_") else m.label,
+                variant="primary",
+            )
+            for m in sec_markers
+        ]
+        quick_replies.extend([
             QuickReply(label="⏭️ تخطي (غير محدد)", value="SKIP", variant="default"),
             QuickReply(label="❌ إلغاء", value="CANCEL_FLOW", variant="danger"),
-        ]
+        ])
 
     elif text == "CHECK_STATUS":
         tel = robot_manager.get_telemetry(db)
@@ -214,38 +219,47 @@ async def process_chat_turn(
         session.draft_section = sec or "عام"
         session.step = "AWAITING_BOX_NAME"
         db.commit()
-        bot_text = f"تمام، تم تحديد السكشن: **{session.draft_section}** ✅.\nاكتب الآن **اسم الصندوق** (اختياري، أو اضغط تخطي):"
+        bot_text = f"تمام، تم تحديد السكشن: **{session.draft_section}** ✅.\nاكتب الآن **اسم الصندوق** (اختياري، أو اختر من المواد المضافة / تخطي):"
+        box_markers = db.query(WarehouseMarker).filter(WarehouseMarker.category == "BOX").all()
         quick_replies = [
-            QuickReply(label="قطع غيار", value="قطع غيار", variant="primary"),
-            QuickReply(label="كابلات", value="كابلات", variant="primary"),
-            QuickReply(label="مسامير", value="مسامير", variant="primary"),
+            QuickReply(label=m.label, value=m.label, variant="primary")
+            for m in box_markers
+        ]
+        quick_replies.extend([
             QuickReply(label="⏭️ تخطي", value="SKIP", variant="default"),
             QuickReply(label="❌ إلغاء", value="CANCEL_FLOW", variant="danger"),
-        ]
+        ])
 
     elif session.step == "AWAITING_BOX_NAME":
         session.draft_box_name = "صندوق" if text == "SKIP" else text
         session.step = "AWAITING_BOX_ID"
         db.commit()
         bot_text = f"ممتاز! (**{session.draft_box_name}** — سكشن **{session.draft_section}**) ✅.\nاكتب الآن **رقم الصندوق** (اختياري، أو اضغط تخطي):"
+        box_markers = db.query(WarehouseMarker).filter(WarehouseMarker.category == "BOX").all()
         quick_replies = [
-            QuickReply(label="رقم #1", value="1", variant="primary"),
-            QuickReply(label="رقم #5", value="5", variant="primary"),
-            QuickReply(label="رقم #10", value="10", variant="primary"),
+            QuickReply(
+                label=f"#{m.code.replace('BOX_', '', 1)}",
+                value=m.code.replace("BOX_", "", 1),
+                variant="primary",
+            )
+            for m in box_markers
+        ]
+        quick_replies.extend([
             QuickReply(label="⏭️ تخطي", value="SKIP", variant="default"),
             QuickReply(label="❌ إلغاء", value="CANCEL_FLOW", variant="danger"),
-        ]
+        ])
 
     elif session.step == "AWAITING_BOX_ID":
         session.draft_box_id = "—" if text == "SKIP" else text
         session.step = "AWAITING_DESTINATION"
         db.commit()
-        bot_text = f"تمام! (**{session.draft_box_name} #{session.draft_box_id}** في سكشن **{session.draft_section}**).\nأين تريد استلامه؟ (اضغط على الخيار أو اكتب اسم المكان):"
+        bot_text = f"تمام! (**{session.draft_box_name} #{session.draft_box_id}** في سكشن **{session.draft_section}**).\nأين تريد استلامه؟ (اكتب اسم المكان أو اختر من الخطوط المضافة):"
+        line_markers = db.query(WarehouseMarker).filter(WarehouseMarker.category == "LINE").all()
         quick_replies = [
-            QuickReply(label="🏭 خط الإنتاج 1", value="خط الإنتاج 1", variant="primary"),
-            QuickReply(label="🏭 خط الإنتاج 2", value="خط الإنتاج 2", variant="primary"),
-            QuickReply(label="❌ إلغاء", value="CANCEL_FLOW", variant="danger"),
+            QuickReply(label=f"🏭 {m.label}", value=m.label, variant="primary")
+            for m in line_markers
         ]
+        quick_replies.append(QuickReply(label="❌ إلغاء", value="CANCEL_FLOW", variant="danger"))
 
     elif session.step == "AWAITING_DESTINATION":
         dest = text

@@ -32,6 +32,20 @@ const MISSION_STEPS = [
   { key: 'DELIVERED', label: 'تم التسليم' },
 ];
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className="font-extrabold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 function getStepIndex(status: string): number {
   const idx = MISSION_STEPS.findIndex((s) => s.key === status);
   if (status === 'QUEUED') return -1;
@@ -146,7 +160,7 @@ export function ChatWindow({
                     : 'rounded-bl-sm bg-[#2563eb] dark:bg-sky-600 text-white'
                 }`}
               >
-                <p className="whitespace-pre-line">{msg.text}</p>
+                <p className="whitespace-pre-line">{renderFormattedText(msg.text)}</p>
 
                 {msg.card_type === 'hazard' && msg.card_data?.image_url && (
                   <div className="mt-2 overflow-hidden rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/30">

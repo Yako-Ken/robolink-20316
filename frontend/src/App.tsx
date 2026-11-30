@@ -6,7 +6,7 @@ import { QrGeneratorModal } from './components/QrGeneratorModal';
 import { TopHeader } from './components/TopHeader';
 import { WarehouseMap } from './components/WarehouseMap';
 import { AuthPage } from './pages/AuthPage';
-import type { ChatMessage, Hazard, InputConfig, Mission, QuickReply, Telemetry, User } from './types';
+import type { ChatMessage, Hazard, InputConfig, Mission, QuickReply, Telemetry, User, WarehouseMarker } from './types';
 
 const DEFAULT_TELEMETRY: Telemetry = {
   connected: false,
@@ -42,6 +42,7 @@ export function App() {
   const [quickReplies, setQuickReplies] = useState<QuickReply[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
   const [hazards, setHazards] = useState<Hazard[]>([]);
+  const [markers, setMarkers] = useState<WarehouseMarker[]>([]);
   const [sending, setSending] = useState(false);
   const [botTyping, setBotTyping] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
@@ -61,11 +62,12 @@ export function App() {
 
   const loadInitialData = useCallback(async () => {
     try {
-      const [chatRes, telRes, missionsRes, hazardsRes]: any[] = await Promise.all([
+      const [chatRes, telRes, missionsRes, hazardsRes, markersRes]: any[] = await Promise.all([
         api.getChatHistory(),
         api.getTelemetry(),
         api.getMissions(),
         api.getHazards(),
+        api.getMarkers(),
       ]);
       setMessages(chatRes.messages || []);
       setInputConfig(chatRes.input_config);
@@ -73,6 +75,7 @@ export function App() {
       setTelemetry(telRes);
       setMissions(missionsRes || []);
       setHazards(hazardsRes || []);
+      setMarkers(markersRes || []);
     } catch (err) {
       console.error('Failed to load initial data:', err);
     }
@@ -113,6 +116,8 @@ export function App() {
             setHazards((prev) =>
               prev.map((h) => (h.id === data.id ? { ...h, status: data.status } : h))
             );
+          } else if (evt === 'markers_updated') {
+            api.getMarkers().then((m: any) => setMarkers(m || []));
           }
         } catch (e) {
           console.error('WS parse error:', e);
@@ -224,6 +229,16 @@ export function App() {
     await api.sendTeleop(direction, telemetry.speed);
   };
 
+  const handleMoveMarker = async (id: number, x: number, y: number) => {
+    setMarkers((prev) => prev.map((m) => (m.id === id ? { ...m, x, y } : m)));
+    await api.updateMarker(id, { x, y });
+  };
+
+  const handleDeleteMarker = async (id: number) => {
+    setMarkers((prev) => prev.filter((m) => m.id !== id));
+    await api.deleteMarker(id);
+  };
+
   if (!user) {
     return (
       <AuthPage
@@ -267,7 +282,14 @@ export function App() {
           </section>
 
           <aside className="space-y-4 lg:col-span-5">
-            <WarehouseMap telemetry={telemetry} onTeleop={handleTeleop} />
+            <WarehouseMap
+              telemetry={telemetry}
+              markers={markers}
+              onTeleop={handleTeleop}
+              onMoveMarker={handleMoveMarker}
+              onDeleteMarker={handleDeleteMarker}
+              onOpenQr={() => setQrOpen(true)}
+            />
             <HazardsPanel hazards={hazards} onResolve={handleResolveHazard} />
           </aside>
         </div>
@@ -277,7 +299,11 @@ export function App() {
         STEM Menofia • Grade 12 • Semester 1 (2026/2027) • Group 20316 — Reem Ehab, Mayar Amin, Nourseen Ahmed
       </footer>
 
-      <QrGeneratorModal open={qrOpen} onClose={() => setQrOpen(false)} />
+      <QrGeneratorModal
+        open={qrOpen}
+        onClose={() => setQrOpen(false)}
+        onMarkerSaved={() => api.getMarkers().then((m: any) => setMarkers(m || []))}
+      />
     </div>
   );
 }
