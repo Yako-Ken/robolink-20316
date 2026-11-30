@@ -47,7 +47,6 @@ export const api = {
     request(`/api/missions/${missionId}/confirm-load`, { method: 'POST' }),
 
   getHazards: () => request('/api/hazards'),
-  simulateHazard: () => request('/api/hazards/simulate', { method: 'POST' }),
   resolveHazard: (hazardId: number) =>
     request(`/api/hazards/${hazardId}/resolve`, { method: 'POST' }),
 };

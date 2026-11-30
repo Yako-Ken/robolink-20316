@@ -15,8 +15,8 @@ frontend/dist/
 .env
 .env.local
 
-# Simulator temp captures
-robot_simulator/last_capture.jpg
+# Robot agent temp captures
+robot_agent/last_capture.jpg
 
 # OS / IDE
 .DS_Store

@@ -1,14 +1,13 @@
-import { AlertTriangle, Camera, CheckCircle2, Clock } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
 import { API_BASE } from '../api/client';
 import type { Hazard } from '../types';
 
 interface HazardsPanelProps {
   hazards: Hazard[];
   onResolve: (id: number) => void;
-  onSimulateHazard: () => void;
 }
 
-export function HazardsPanel({ hazards, onResolve, onSimulateHazard }: HazardsPanelProps) {
+export function HazardsPanel({ hazards, onResolve }: HazardsPanelProps) {
   const newCount = hazards.filter((h) => h.status === 'NEW').length;
 
   return (
@@ -19,21 +18,11 @@ export function HazardsPanel({ hazards, onResolve, onSimulateHazard }: HazardsPa
           <AlertTriangle className="h-4 w-4 text-amber-300" />
           <h2 className="text-sm font-bold">سجل المفقودات والعوائق</h2>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onSimulateHazard}
-            className="flex items-center gap-1 rounded-lg bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[11px] font-bold text-sky-100 transition cursor-pointer"
-            title="محاكاة التقاط الروبوت لصورة عائق ورفعها للموقع"
-          >
-            <Camera className="h-3.5 w-3.5" />
-            <span>محاكاة تصوير</span>
-          </button>
-          {newCount > 0 && (
-            <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-bold text-white animate-pulse">
-              {newCount} جديد
-            </span>
-          )}
-        </div>
+        {newCount > 0 && (
+          <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-bold text-white animate-pulse">
+            {newCount} جديد
+          </span>
+        )}
       </div>
 
       <div className="max-h-72 overflow-y-auto p-3 space-y-2.5">

@@ -5,31 +5,36 @@
 
 ---
 
-## التشغيل السريع (Quick Start)
+## مكونات المشروع (Project Structure)
 
-### 1. تشغيل السيرفر (Backend - FastAPI)
+* **`backend/`**: سيرفر **FastAPI + WebSockets + SQLite** لإدارة الشات الهجين، المهام، وحفظ صور العوائق.
+* **`frontend/`**: واجهة الويب (**React + TypeScript + Tailwind CSS**) للتحكم بالروبوت عبر الشات، الخريطة الحية، ومنشئ الـ QR.
+* **`robot_agent/`**: كود البايثون الذي يعمل على كمبيوتر الروبوت الحقيقي (**Raspberry Pi / Onboard PC**) لقراءة الـ QR بالكاميرا، تحريك المواتير، ورفع صور العوائق.
+
+---
+
+## التشغيل (Running the System)
+
+### 1. السيرفر (Backend)
 ```powershell
-cd A:\Alein-p\backend
-py -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
-* واجهة الـ API التجريبية: http://localhost:8000/docs
 
-### 2. تشغيل محاكي الروبوت التفاعلي (Robot Simulator)
-افتح نافذة Terminal جديدة:
+### 2. الواجهة (Frontend)
 ```powershell
-cd A:\Alein-p\robot_simulator
-py mock_robot.py
-```
-**أزرار اختبار الأعطال داخل المحاكي:**
-- `o` : محاكاة رصد عائق على الأرض والتقاط صورة ورفعها للموقع
-- `f` : محاكاة فشل مسح كود الكرتونة
-- `b` / `r` : خفض البطارية لـ 12% / إعادة الشحن لـ 95%
-- `d` : محاكاة انقطاع الواي فاي فجأة
-
-### 3. تشغيل واجهة الموقع (Frontend - React + Vite)
-افتح نافذة Terminal جديدة:
-```powershell
-cd A:\Alein-p\frontend
+cd frontend
+npm install
 npm run dev
 ```
-* افتح المتصفح على: http://localhost:5173
+
+### 3. كود الروبوت الحقيقي (`robot_agent/`)
+على كمبيوتر الروبوت (Raspberry Pi أو اللابتوب المتصل بالمواتير والكاميرا):
+```powershell
+cd robot_agent
+pip install -r requirements.txt
+# اضبط رابط السيرفر العام إذا كان مرفوعاً على Render/Cloud:
+$env:ROBOLINK_SERVER_URL="https://your-backend.onrender.com"
+python robot_client.py
+```

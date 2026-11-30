@@ -211,10 +211,6 @@ export function App() {
     setHazards((prev) => prev.map((h) => (h.id === id ? { ...h, status: 'RESOLVED' } : h)));
   };
 
-  const handleSimulateHazard = async () => {
-    await api.simulateHazard();
-  };
-
   const handleEStop = async () => {
     const res: any = await api.triggerEStop();
     if (res.telemetry) setTelemetry(res.telemetry);
@@ -275,11 +271,7 @@ export function App() {
           {/* Live 2D Map + Teleop + Floor Hazards Feed */}
           <aside className="space-y-4 lg:col-span-5">
             <WarehouseMap telemetry={telemetry} onTeleop={handleTeleop} />
-            <HazardsPanel
-              hazards={hazards}
-              onResolve={handleResolveHazard}
-              onSimulateHazard={handleSimulateHazard}
-            />
+            <HazardsPanel hazards={hazards} onResolve={handleResolveHazard} />
           </aside>
         </div>
       </main>
