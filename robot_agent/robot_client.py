@@ -11,6 +11,7 @@ SERVER_WS = SERVER_HTTP.replace("https://", "wss://").replace("http://", "ws://"
 CAPTURE_PATH = Path(__file__).resolve().parent / "last_capture.jpg"
 
 ZONE_MAP = {
+    "DOCK": ("Docking Station", 10.0, 85.0),
     "SECTION_A": ("Section A", 22.0, 22.0),
     "SECTION_B": ("Section B", 50.0, 22.0),
     "SECTION_C": ("Section C", 78.0, 22.0),
@@ -160,15 +161,15 @@ class RobotClient:
                                 self.active_mission = msg
                                 self.e_stop = False
                                 self.state = "MOVING_TO_PICKUP"
-                                self.hardware_move_motors("FORWARD")
+                                self.hardware_move_motors("FOLLOW_LINE")
                             elif mtype == "LOAD_CONFIRMED":
                                 self.state = "MOVING_TO_DELIVERY"
-                                self.hardware_move_motors("FORWARD")
+                                self.hardware_move_motors("FOLLOW_LINE")
                             elif mtype == "HAZARD_RESOLVED":
                                 self.blocked = False
                                 if not self.e_stop and self.active_mission:
                                     self.state = "MOVING_TO_PICKUP"
-                                    self.hardware_move_motors("FORWARD")
+                                    self.hardware_move_motors("FOLLOW_LINE")
                                 else:
                                     self.state = "IDLE"
                             elif mtype == "E_STOP":
