@@ -20,7 +20,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
 
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-sky-900/50 bg-white dark:bg-[#0d1b38] shadow-sm overflow-hidden">
-      {/* Navy Card Header matching Group 20316 poster */}
       <div className="flex items-center justify-between bg-[#1e3a8a] dark:bg-[#132957] px-4 py-2.5 text-white">
         <div className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-sky-300" />
@@ -32,7 +31,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
       </div>
 
       <div className="p-3.5 space-y-3">
-        {/* 2D Map Canvas */}
         <div
           dir="ltr"
           className="relative h-56 w-full rounded-xl border border-slate-200 dark:border-sky-900/60 bg-slate-50 dark:bg-[#071126] overflow-hidden"
@@ -42,7 +40,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
             backgroundSize: '20px 20px',
           }}
         >
-          {/* Docking Station */}
           <div
             style={{ left: '5%', top: '76%' }}
             className="absolute rounded-lg border border-dashed border-slate-400 dark:border-slate-600 bg-slate-200/60 dark:bg-slate-800/60 px-2 py-1 text-[10px] font-bold text-slate-600 dark:text-slate-300"
@@ -50,7 +47,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
             Dock
           </div>
 
-          {/* Warehouse Zones */}
           {ZONES.map((z) => (
             <div
               key={z.id}
@@ -61,7 +57,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
             </div>
           ))}
 
-          {/* Live Robot Marker */}
           <div
             style={{
               left: `${Math.min(94, Math.max(6, telemetry.x))}%`,
@@ -93,7 +88,6 @@ export function WarehouseMap({ telemetry, onTeleop }: WarehouseMapProps) {
           </div>
         </div>
 
-        {/* Compact Manual Teleoperation D-Pad */}
         <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-sky-900/40 bg-slate-50 dark:bg-[#09152e] px-3 py-2">
           <div>
             <p className="text-xs font-bold text-slate-700 dark:text-slate-200">

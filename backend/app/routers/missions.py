@@ -10,16 +10,13 @@ from ..services.robot_manager import robot_manager
 
 router = APIRouter(prefix="/api", tags=["Missions & Robot Control"])
 
-
 class TeleopCommand(BaseModel):
     direction: str  # FORWARD | BACKWARD | LEFT | RIGHT | STOP
     speed: int = 60
 
-
 @router.get("/missions", response_model=List[MissionOut])
 def list_missions(db: Session = Depends(get_db)):
     return db.query(Mission).order_by(Mission.id.desc()).limit(50).all()
-
 
 @router.post("/missions")
 async def create_mission(data: MissionCreate, db: Session = Depends(get_db)):
@@ -36,7 +33,6 @@ async def create_mission(data: MissionCreate, db: Session = Depends(get_db)):
     db.refresh(mission)
     ok, msg = await robot_manager.dispatch_mission(db, mission)
     return {"dispatched": ok, "message": msg, "mission": MissionOut.model_validate(mission)}
-
 
 @router.post("/missions/{mission_id}/confirm-load")
 async def confirm_load(mission_id: int, db: Session = Depends(get_db)):
@@ -60,23 +56,19 @@ async def confirm_load(mission_id: int, db: Session = Depends(get_db)):
     )
     return {"ok": True, "mission": MissionOut.model_validate(mission)}
 
-
 @router.get("/robot/telemetry")
 def get_telemetry(db: Session = Depends(get_db)):
     return robot_manager.get_telemetry(db)
-
 
 @router.post("/robot/estop")
 async def emergency_stop(db: Session = Depends(get_db)):
     await robot_manager.trigger_estop(db)
     return {"ok": True, "telemetry": robot_manager.get_telemetry(db)}
 
-
 @router.post("/robot/reset-estop")
 async def reset_estop(db: Session = Depends(get_db)):
     await robot_manager.reset_estop(db)
     return {"ok": True, "telemetry": robot_manager.get_telemetry(db)}
-
 
 @router.post("/robot/teleop")
 async def send_teleop(cmd: TeleopCommand, db: Session = Depends(get_db)):

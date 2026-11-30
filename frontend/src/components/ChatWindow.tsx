@@ -97,7 +97,6 @@ export function ChatWindow({
 
   return (
     <div className="flex h-[calc(100vh-8.5rem)] min-h-[540px] flex-col rounded-2xl border border-slate-200 dark:border-sky-900/50 bg-white dark:bg-[#0d1b38] shadow-md overflow-hidden">
-      {/* Navy Card Header */}
       <div className="flex items-center justify-between bg-[#1e3a8a] dark:bg-[#132957] px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
@@ -121,11 +120,9 @@ export function ChatWindow({
         </button>
       </div>
 
-      {/* Chat Messages Stream */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/60 dark:bg-[#071126]/60">
         {messages.map((msg) => {
           const isBot = msg.sender === 'bot';
-          // Resolve live mission status if this message has a mission card
           const liveMission =
             msg.card_type === 'mission_progress' && msg.card_data?.id
               ? missions.find((m) => m.id === msg.card_data?.id) || (msg.card_data as Mission)
@@ -151,7 +148,6 @@ export function ChatWindow({
               >
                 <p className="whitespace-pre-line">{msg.text}</p>
 
-                {/* In-chat Hazard Photo Card */}
                 {msg.card_type === 'hazard' && msg.card_data?.image_url && (
                   <div className="mt-2 overflow-hidden rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/30">
                     <img
@@ -170,7 +166,6 @@ export function ChatWindow({
                   </div>
                 )}
 
-                {/* In-chat Live Mission 5-Step Progress Card */}
                 {liveMission && (
                   <div className="mt-2 rounded-xl border border-slate-200 dark:border-sky-800/50 bg-slate-50 dark:bg-[#09152e] p-3">
                     <div className="mb-2 flex items-center justify-between text-xs font-bold">
@@ -215,7 +210,6 @@ export function ChatWindow({
                   </div>
                 )}
 
-                {/* Inline Action Buttons inside Bot Bubble (Confirm Load, Resolve Hazard, Resume E-Stop) */}
                 {isBot &&
                   msg.quick_replies &&
                   msg.quick_replies.some(
@@ -271,7 +265,6 @@ export function ChatWindow({
           );
         })}
 
-        {/* Natural Bot Typing Indicator */}
         {botTyping && (
           <div className="flex items-end gap-2.5 justify-start">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e3a8a] dark:bg-sky-600 text-white shadow-sm">
@@ -293,12 +286,10 @@ export function ChatWindow({
         <div ref={bottomRef} />
       </div>
 
-      {/* Click-on-Input Popup Menu + Text Input Bar */}
       <div
         ref={inputWrapperRef}
         className="relative border-t border-slate-200 dark:border-sky-900/50 bg-white dark:bg-[#0d1b38] p-3"
       >
-        {/* Floating Options Menu when clicking the input box */}
         {menuOpen && quickReplies.length > 0 && !botTyping && (
           <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl border border-slate-200 dark:border-sky-800/70 bg-white dark:bg-[#0f2147] p-3 shadow-xl z-20">
             <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-sky-300">

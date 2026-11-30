@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 from ..config import HEARTBEAT_TIMEOUT_SECONDS, MIN_SAFE_BATTERY_PERCENT
 from ..models import ChatMessage, Mission, utcnow
 
-
 def serialize_chat_message(msg: ChatMessage) -> dict[str, Any]:
     return {
         "id": msg.id,
@@ -19,9 +18,7 @@ def serialize_chat_message(msg: ChatMessage) -> dict[str, Any]:
         "created_at": msg.created_at.isoformat() if msg.created_at else utcnow().isoformat(),
     }
 
-
 class RobotManager:
-    """Manages robot WebSocket connection, FSM state, heartbeat, task queue, and client broadcasts."""
 
     def __init__(self):
         self.robot_ws: Optional[WebSocket] = None
@@ -159,7 +156,6 @@ class RobotManager:
             queued_cnt = db.query(Mission).filter(Mission.status == "QUEUED").count()
             return False, f"⏳ الروبوت مشغول حالياً بمهمة أخرى. تم إدراج طلبك في طابور الانتظار (الترتيب #{queued_cnt})."
 
-        # Start mission immediately
         self.active_mission_id = mission.id
         self.state = "MOVING_TO_PICKUP"
         mission.status = "MOVING_TO_PICKUP"
@@ -252,6 +248,5 @@ class RobotManager:
             "requested_by": m.requested_by,
             "created_at": m.created_at.isoformat() if m.created_at else None,
         }
-
 
 robot_manager = RobotManager()

@@ -75,7 +75,6 @@ export function TopHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-sky-900/50 bg-[#172e5c] dark:bg-[#09152e]/95 text-white shadow-md backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-        {/* Brand & Group Badge */}
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 border border-sky-400/40 shadow-inner">
             <Bot className="h-6 w-6 text-sky-300" />
@@ -95,9 +94,7 @@ export function TopHeader({
           </div>
         </div>
 
-        {/* Live Telemetry & Controls */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          {/* Connection & State Pill */}
           <div
             className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold bg-white/95 dark:bg-slate-900/90 ${statusInfo.color}`}
           >
@@ -109,7 +106,6 @@ export function TopHeader({
             <span>{statusInfo.label}</span>
           </div>
 
-          {/* Battery */}
           <div
             className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-tech text-xs font-bold ${
               lowBattery
@@ -125,7 +121,6 @@ export function TopHeader({
             <span>{telemetry.battery}%</span>
           </div>
 
-          {/* E-STOP or Resume */}
           {telemetry.e_stop_active ? (
             <button
               onClick={onResetEStop}
@@ -145,7 +140,6 @@ export function TopHeader({
             </button>
           )}
 
-          {/* QR Generator Button */}
           <button
             onClick={onOpenQr}
             className="flex items-center gap-1.5 rounded-xl border border-sky-400/30 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-sky-100 transition cursor-pointer"
@@ -155,7 +149,6 @@ export function TopHeader({
             <span className="hidden sm:inline">منشئ QR</span>
           </button>
 
-          {/* Theme Switcher */}
           <button
             onClick={onToggleTheme}
             className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/30 bg-white/10 hover:bg-white/20 text-sky-100 transition cursor-pointer"
@@ -164,7 +157,6 @@ export function TopHeader({
             {darkMode ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          {/* User & Logout */}
           <div className="flex items-center gap-2 border-r border-sky-400/20 pr-2">
             <span className="hidden md:inline text-xs font-semibold text-sky-100">
               {user.full_name}

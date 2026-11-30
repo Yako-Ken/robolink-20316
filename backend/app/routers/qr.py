@@ -6,7 +6,6 @@ from fastapi.responses import StreamingResponse
 
 router = APIRouter(prefix="/api/qr", tags=["QR Generator"])
 
-
 @router.get("/generate")
 def generate_qr(
     code: str = Query(..., min_length=1, max_length=64),
@@ -29,7 +28,6 @@ def generate_qr(
     card = Image.new("RGB", (card_w, card_h), (255, 255, 255))
     draw = ImageDraw.Draw(card)
 
-    # Navy Header matching Group 20316 poster
     draw.rectangle([0, 0, card_w, 42], fill=(23, 46, 92))
     draw.text((16, 14), "ROBOLINK 20316  |  QR MARKER", fill=(224, 242, 254))
 

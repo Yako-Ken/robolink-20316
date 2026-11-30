@@ -8,13 +8,11 @@ from ..models import ChatMessage, ChatSessionState, Hazard, Mission
 from ..schemas import InputConfig, QuickReply
 from .robot_manager import robot_manager, serialize_chat_message
 
-
 MAIN_MENU_REPLIES = [
     QuickReply(label="📦 طلب كرتونة من المخزن", value="START_REQUEST", variant="primary"),
     QuickReply(label="🔋 فحص حالة الروبوت", value="CHECK_STATUS", variant="default"),
     QuickReply(label="🚨 عرض المفقودات والعوائق", value="VIEW_HAZARDS", variant="default"),
 ]
-
 
 def get_or_create_session(db: Session, session_key: str = "default") -> ChatSessionState:
     state = db.query(ChatSessionState).filter(ChatSessionState.session_key == session_key).first()
@@ -24,7 +22,6 @@ def get_or_create_session(db: Session, session_key: str = "default") -> ChatSess
         db.commit()
         db.refresh(state)
     return state
-
 
 def get_input_config_for_step(step: str) -> InputConfig:
     if step == "AWAITING_SECTION":
@@ -57,7 +54,6 @@ def get_input_config_for_step(step: str) -> InputConfig:
         placeholder="اكتب هنا أو اضغط لعرض الأوامر والاختيارات...",
     )
 
-
 def ensure_welcome_message(db: Session) -> List[ChatMessage]:
     msgs = db.query(ChatMessage).order_by(ChatMessage.id.asc()).all()
     if not msgs:
@@ -72,7 +68,6 @@ def ensure_welcome_message(db: Session) -> List[ChatMessage]:
         msgs = [welcome]
     return msgs
 
-
 async def process_chat_turn(
     db: Session,
     raw_text: str,
@@ -81,7 +76,6 @@ async def process_chat_turn(
     text = raw_text.strip()
     session = get_or_create_session(db)
 
-    # Save user message (map known action codes to friendly labels for display)
     display_map = {
         "START_REQUEST": "📦 طلب كرتونة من المخزن",
         "CHECK_STATUS": "🔋 فحص حالة الروبوت",
@@ -105,7 +99,6 @@ async def process_chat_turn(
     card_data: Optional[dict[str, Any]] = None
     quick_replies: List[QuickReply] = []
 
-    # ---- Global / Interrupt Commands (work from any step) ----
     if text == "CANCEL_FLOW":
         session.step = "IDLE"
         session.draft_section = None
@@ -211,7 +204,6 @@ async def process_chat_turn(
         if not quick_replies:
             quick_replies = MAIN_MENU_REPLIES
 
-    # ---- Step-by-Step Guided Flow (Flexible Text Inputs + Optional Skip) ----
     elif session.step == "AWAITING_SECTION":
         if text == "SKIP":
             sec = "عام"

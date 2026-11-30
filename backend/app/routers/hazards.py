@@ -10,11 +10,9 @@ from ..services.storage import save_hazard_image
 
 router = APIRouter(prefix="/api/hazards", tags=["Hazards & Lost Items"])
 
-
 @router.get("", response_model=List[HazardOut])
 def list_hazards(db: Session = Depends(get_db)):
     return db.query(Hazard).order_by(Hazard.id.desc()).limit(50).all()
-
 
 @router.post("/upload", response_model=HazardOut)
 async def upload_hazard(
@@ -53,7 +51,6 @@ async def upload_hazard(
         ],
     )
     return hazard
-
 
 @router.post("/{hazard_id}/resolve", response_model=HazardOut)
 async def resolve_hazard(hazard_id: int, db: Session = Depends(get_db)):

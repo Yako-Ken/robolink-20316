@@ -8,19 +8,16 @@ from ..services.robot_manager import robot_manager
 
 router = APIRouter(tags=["WebSockets"])
 
-
 @router.websocket("/ws/client")
 async def client_websocket(websocket: WebSocket):
     await websocket.accept()
     robot_manager.client_connections.append(websocket)
     db = SessionLocal()
     try:
-        # Send initial telemetry immediately
         await websocket.send_text(
             json.dumps({"event": "telemetry", "data": robot_manager.get_telemetry(db)})
         )
         while True:
-            # Keep connection alive and handle optional ping from browser
             await websocket.receive_text()
     except WebSocketDisconnect:
         pass
@@ -28,7 +25,6 @@ async def client_websocket(websocket: WebSocket):
         if websocket in robot_manager.client_connections:
             robot_manager.client_connections.remove(websocket)
         db.close()
-
 
 @router.websocket("/ws/robot")
 async def robot_websocket(websocket: WebSocket):

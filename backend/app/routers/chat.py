@@ -15,7 +15,6 @@ from ..services.robot_manager import serialize_chat_message
 
 router = APIRouter(prefix="/api/chat", tags=["Hybrid Chatbot"])
 
-
 @router.get("/history")
 def get_chat_history(db: Session = Depends(get_db)):
     msgs = ensure_welcome_message(db)
@@ -31,11 +30,9 @@ def get_chat_history(db: Session = Depends(get_db)):
         "quick_replies": qr,
     }
 
-
 @router.post("/message")
 async def send_chat_message(data: ChatMessageIn, db: Session = Depends(get_db)):
     return await process_chat_turn(db, data.text, username=data.username)
-
 
 @router.post("/reset")
 def reset_chat(db: Session = Depends(get_db)):

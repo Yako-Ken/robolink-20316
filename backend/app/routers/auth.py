@@ -12,12 +12,10 @@ from ..schemas import AuthResponse, UserLogin, UserOut, UserRegister
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
-
 def hash_password(password: str) -> str:
     salt = os.urandom(16).hex()
     dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 100_000).hex()
     return f"{salt}${dk}"
-
 
 def verify_password(password: str, stored: str) -> bool:
     try:
@@ -27,7 +25,6 @@ def verify_password(password: str, stored: str) -> bool:
     except Exception:
         return False
 
-
 def create_token(user: User) -> str:
     payload = {
         "sub": str(user.id),
@@ -36,7 +33,6 @@ def create_token(user: User) -> str:
         "exp": datetime.now(timezone.utc) + timedelta(days=7),
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
-
 
 @router.post("/register", response_model=AuthResponse)
 def register(data: UserRegister, db: Session = Depends(get_db)):
@@ -54,7 +50,6 @@ def register(data: UserRegister, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
     return AuthResponse(access_token=create_token(user), user=UserOut.model_validate(user))
-
 
 @router.post("/login", response_model=AuthResponse)
 def login(data: UserLogin, db: Session = Depends(get_db)):

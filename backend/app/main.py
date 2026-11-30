@@ -9,9 +9,7 @@ from .database import Base, SessionLocal, engine
 from .routers import auth, chat, hazards, missions, qr, ws
 from .services.robot_manager import robot_manager
 
-
 async def heartbeat_watchdog():
-    """Periodically check if the connected robot missed its heartbeat."""
     while True:
         await asyncio.sleep(1.0)
         db = SessionLocal()
@@ -22,14 +20,12 @@ async def heartbeat_watchdog():
         finally:
             db.close()
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     task = asyncio.create_task(heartbeat_watchdog())
     yield
     task.cancel()
-
 
 app = FastAPI(
     title="RoboLink 20316 — Robot Fleet & Hybrid Chat Control API",
@@ -54,7 +50,6 @@ app.include_router(missions.router)
 app.include_router(hazards.router)
 app.include_router(qr.router)
 app.include_router(ws.router)
-
 
 @app.get("/")
 def root():

@@ -73,7 +73,6 @@ export function AuthPage({ darkMode, onToggleTheme, onSuccess }: AuthPageProps) 
       </button>
 
       <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-sky-900/60 bg-white dark:bg-[#0d1b38] shadow-xl overflow-hidden">
-        {/* Top Banner matching STEM Menofia Group 20316 Poster */}
         <div className="bg-[#172e5c] dark:bg-[#09152e] px-6 py-6 text-center text-white border-b border-sky-400/20">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/20 border border-sky-400/40">
             <Bot className="h-8 w-8 text-sky-300" />
@@ -88,7 +87,6 @@ export function AuthPage({ darkMode, onToggleTheme, onSuccess }: AuthPageProps) 
         </div>
 
         <div className="p-6 space-y-5">
-          {/* Tabs */}
           <div className="grid grid-cols-2 rounded-xl bg-slate-100 dark:bg-[#071126] p-1">
             <button
               type="button"

@@ -151,7 +151,6 @@ export function App() {
     if (!user) return;
     setSending(true);
 
-    // Show user message immediately for natural chat feel
     const tempId = -Date.now();
     const friendlyMap: Record<string, string> = {
       START_REQUEST: '📦 طلب كرتونة من المخزن',
@@ -254,7 +253,6 @@ export function App() {
 
       <main className="mx-auto w-full max-w-7xl flex-1 p-4">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* Hybrid Conversational Robot Controller (Main Panel) */}
           <section className="lg:col-span-7">
             <ChatWindow
               messages={messages}
@@ -268,7 +266,6 @@ export function App() {
             />
           </section>
 
-          {/* Live 2D Map + Teleop + Floor Hazards Feed */}
           <aside className="space-y-4 lg:col-span-5">
             <WarehouseMap telemetry={telemetry} onTeleop={handleTeleop} />
             <HazardsPanel hazards={hazards} onResolve={handleResolveHazard} />

@@ -6,7 +6,6 @@ import cv2
 import httpx
 import websockets
 
-# Set ROBOLINK_SERVER_URL to your deployed server, e.g. https://robolink-20316-backend.onrender.com
 SERVER_HTTP = os.getenv("ROBOLINK_SERVER_URL", "http://localhost:8000").rstrip("/")
 SERVER_WS = SERVER_HTTP.replace("https://", "wss://").replace("http://", "ws://") + "/ws/robot"
 CAPTURE_PATH = Path(__file__).resolve().parent / "last_capture.jpg"
@@ -20,9 +19,7 @@ ZONE_MAP = {
     "LINE_2": ("خط الإنتاج 2", 72.0, 82.0),
 }
 
-
 class RobotClient:
-    """Production Python agent running on the physical robot (Raspberry Pi / Onboard PC)."""
 
     def __init__(self):
         self.state = "IDLE"
@@ -37,22 +34,12 @@ class RobotClient:
         self.ws = None
         self.last_qr_seen = ""
 
-    # ------------------------------------------------------------------
-    # Hardware Hooks: Connect your Arduino Serial / Raspberry Pi GPIO here
-    # ------------------------------------------------------------------
     def hardware_move_motors(self, direction: str, speed: int = 60):
-        """Send movement command to motor driver / Arduino over Serial or GPIO."""
-        # Example with pyserial:
-        # ser.write(f"{direction}:{speed}\n".encode())
         print(f"[MOTOR] {direction} (speed={speed})")
 
     def hardware_stop_motors(self):
-        """Immediately halt all robot motors."""
         self.hardware_move_motors("STOP", 0)
 
-    # ------------------------------------------------------------------
-    # Server Communication & Camera Vision
-    # ------------------------------------------------------------------
     async def send(self, payload: dict):
         if self.ws:
             try:
@@ -107,7 +94,6 @@ class RobotClient:
             self.state = "IDLE"
 
     async def report_obstacle_photo(self, frame, title: str = "جسم غريب / عائق على الأرض"):
-        """Capture camera frame and upload to the web platform."""
         self.hardware_stop_motors()
         self.blocked = True
         self.state = "BLOCKED"
@@ -205,7 +191,6 @@ class RobotClient:
                 self.hardware_stop_motors()
                 print(f"Connection lost ({e}). Reconnecting in 2s...")
                 await asyncio.sleep(2.0)
-
 
 if __name__ == "__main__":
     try:

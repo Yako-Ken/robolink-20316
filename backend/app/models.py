@@ -2,10 +2,8 @@ from datetime import datetime, timezone
 from sqlalchemy import Column, Integer, String, DateTime, Text
 from .database import Base
 
-
 def utcnow():
     return datetime.now(timezone.utc)
-
 
 class User(Base):
     __tablename__ = "users"
@@ -16,7 +14,6 @@ class User(Base):
     role = Column(String(32), default="worker")  # worker | supervisor
     hashed_password = Column(String(256), nullable=False)
     created_at = Column(DateTime(timezone=True), default=utcnow)
-
 
 class Mission(Base):
     __tablename__ = "missions"
@@ -32,7 +29,6 @@ class Mission(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow)
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
-
 class Hazard(Base):
     __tablename__ = "hazards"
 
@@ -44,7 +40,6 @@ class Hazard(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow)
     resolved_at = Column(DateTime(timezone=True), nullable=True)
 
-
 class ChatMessage(Base):
     __tablename__ = "chat_messages"
 
@@ -55,7 +50,6 @@ class ChatMessage(Base):
     card_data_json = Column(Text, nullable=True)
     quick_replies_json = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
-
 
 class ChatSessionState(Base):
     __tablename__ = "chat_session_states"

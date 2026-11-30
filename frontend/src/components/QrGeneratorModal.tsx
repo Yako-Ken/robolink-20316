@@ -38,7 +38,6 @@ export function QrGeneratorModal({ open, onClose }: QrGeneratorModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-sky-900/60 bg-white dark:bg-[#0d1b38] shadow-2xl overflow-hidden">
-        {/* Header */}
         <div className="flex items-center justify-between bg-[#1e3a8a] dark:bg-[#132957] px-5 py-3.5 text-white">
           <div className="flex items-center gap-2">
             <QrCode className="h-5 w-5 text-sky-300" />
@@ -53,7 +52,6 @@ export function QrGeneratorModal({ open, onClose }: QrGeneratorModalProps) {
         </div>
 
         <div className="p-5 space-y-4">
-          {/* Category Selector */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">
               نوع العلامة (Marker Type)
@@ -84,7 +82,6 @@ export function QrGeneratorModal({ open, onClose }: QrGeneratorModalProps) {
             </div>
           </div>
 
-          {/* Value Input */}
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">
               {category === 'SECTION'
@@ -103,7 +100,6 @@ export function QrGeneratorModal({ open, onClose }: QrGeneratorModalProps) {
             />
           </div>
 
-          {/* Live Preview */}
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#071126] p-4">
             <img
               src={previewUrl}
@@ -115,7 +111,6 @@ export function QrGeneratorModal({ open, onClose }: QrGeneratorModalProps) {
             </span>
           </div>
 
-          {/* Download Button */}
           <a
             href={downloadUrl}
             download={`${finalCode}.png`}
