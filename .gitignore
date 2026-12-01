@@ -10,9 +10,11 @@ backend/uploads/*.png
 !backend/uploads/.gitkeep
 backend/static/
 
-# Frontend / Node
+# Frontend / Node / Worker
 frontend/node_modules/
 frontend/dist/
+worker/node_modules/
+worker/.wrangler/
 .env
 .env.local
 

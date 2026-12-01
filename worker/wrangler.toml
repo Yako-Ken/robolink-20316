@@ -1,0 +1,15 @@
+name = "robolink-20316"
+main = "src/index.ts"
+compatibility_date = "2025-01-29"
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ROBOLINK_HUB"
+class_name = "RoboLinkHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoboLinkHub"]

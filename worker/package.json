@@ -1,0 +1,19 @@
+{
+  "name": "robolink-20316-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node tests/stress_test.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "qrcode-svg": "^1.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250129.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.105.0"
+  }
+}
