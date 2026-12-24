@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+  <title id="t">صورة تجريبية من كاميرا الروبوت: ممر مستودع بين رفوف وصندوق في المنتصف</title>
+  <desc id="d">Demo camera view: a warehouse aisle between shelves with a box ahead, highlighted for the robot operator.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e4a3a"/>
+      <stop offset="1" stop-color="#46685a"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a7a5c"/>
+      <stop offset="1" stop-color="#c9b48a"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#b57f22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- back wall + aisle -->
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <polygon points="300,120 500,120 800,500 0,500" fill="url(#floor)"/>
+  <polygon points="300,120 500,120 560,500 240,500" fill="#bfae8d" opacity="0.55"/>
+
+  <!-- ceiling lights -->
+  <g fill="#f3d98b">
+    <polygon points="372,52 428,52 440,72 360,72"/>
+    <polygon points="330,84 470,84 484,102 316,102" opacity="0.8"/>
+  </g>
+
+  <!-- left shelves -->
+  <g>
+    <rect x="18" y="96" width="212" height="22" fill="#175734"/>
+    <rect x="18" y="186" width="212" height="22" fill="#175734"/>
+    <rect x="18" y="276" width="212" height="22" fill="#175734"/>
+    <rect x="18" y="366" width="212" height="22" fill="#175734"/>
+    <rect x="30" y="118" width="86" height="68" fill="#c9971c"/>
+    <rect x="124" y="118" width="86" height="68" fill="#e3b959"/>
+    <rect x="30" y="208" width="86" height="68" fill="#a97e2f"/>
+    <rect x="124" y="208" width="86" height="68" fill="#d9a441"/>
+    <rect x="30" y="298" width="86" height="68" fill="#e3b959"/>
+    <rect x="124" y="298" width="86" height="68" fill="#c9971c"/>
+    <rect x="30" y="388" width="86" height="80" fill="#b57f22"/>
+    <rect x="124" y="388" width="86" height="80" fill="#d9a441"/>
+    <g stroke="#7c5a16" stroke-width="3">
+      <path d="M116 122v308M30 152h180M30 242h180M30 332h180M30 422h180"/>
+    </g>
+    <g font-family="monospace" font-size="15" fill="#2b2417" font-weight="bold">
+      <text x="48" y="148">A-12</text><text x="142" y="238">A-13</text><text x="48" y="328">A-14</text>
+    </g>
+  </g>
+
+  <!-- right shelves -->
+  <g>
+    <rect x="570" y="96" width="212" height="22" fill="#175734"/>
+    <rect x="570" y="186" width="212" height="22" fill="#175734"/>
+    <rect x="570" y="276" width="212" height="22" fill="#175734"/>
+    <rect x="570" y="366" width="212" height="22" fill="#175734"/>
+    <rect x="590" y="118" width="86" height="68" fill="#e3b959"/>
+    <rect x="684" y="118" width="86" height="68" fill="#c9971c"/>
+    <rect x="590" y="208" width="86" height="68" fill="#d9a441"/>
+    <rect x="684" y="208" width="86" height="68" fill="#a97e2f"/>
+    <rect x="590" y="298" width="86" height="68" fill="#c9971c"/>
+    <rect x="684" y="298" width="86" height="68" fill="#e3b959"/>
+    <rect x="590" y="388" width="86" height="80" fill="#d9a441"/>
+    <rect x="684" y="388" width="86" height="80" fill="#b57f22"/>
+    <g stroke="#7c5a16" stroke-width="3">
+      <path d="M676 122v308M590 152h180M590 242h180M590 332h180M590 422h180"/>
+    </g>
+    <g font-family="monospace" font-size="15" fill="#2b2417" font-weight="bold">
+      <text x="608" y="148">B-07</text><text x="702" y="238">B-08</text><text x="608" y="328">B-09</text>
+    </g>
+  </g>
+
+  <!-- box ahead in the aisle -->
+  <g>
+    <polygon points="356,330 444,330 432,252 368,252" fill="url(#box)"/>
+    <polygon points="368,252 432,252 444,330 356,330" fill="none" stroke="#7c5a16" stroke-width="4"/>
+    <path d="M368 252l-14-20h92l-14 20M400 232v98" fill="none" stroke="#7c5a16" stroke-width="4"/>
+    <rect x="382" y="272" width="36" height="24" fill="#fffaf0" stroke="#7c5a16" stroke-width="3"/>
+    <text x="400" y="289" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#175734">07</text>
+  </g>
+
+  <!-- robot nose at bottom -->
+  <g>
+    <polygon points="252,500 548,500 512,432 288,432" fill="#175734"/>
+    <polygon points="288,432 512,432 548,500 252,500" fill="none" stroke="#0d3d24" stroke-width="5"/>
+    <circle cx="400" cy="462" r="13" fill="#d9a441" stroke="#fffaf0" stroke-width="4"/>
+    <rect x="330" y="452" width="44" height="12" rx="6" fill="#d9a441"/>
+    <rect x="426" y="452" width="44" height="12" rx="6" fill="#d9a441"/>
+  </g>
+
+  <!-- highlight ring on the box -->
+  <ellipse cx="400" cy="292" rx="86" ry="62" fill="none" stroke="#f3d98b" stroke-width="5" stroke-dasharray="14 9"/>
+  <path d="M472 252l26-26" stroke="#f3d98b" stroke-width="5"/>
+  <rect x="438" y="196" width="168" height="30" rx="6" fill="#fffaf0" stroke="#175734" stroke-width="3"/>
+  <text x="522" y="216" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#175734">BOX #07 AHEAD</text>
+
+  <!-- camera HUD -->
+  <g fill="none" stroke="#f3d98b" stroke-width="6">
+    <path d="M22 74V26h52M726 26h52v48M778 426v48h-52M74 474H22v-48"/>
+  </g>
+  <g stroke="#fffaf0" stroke-width="3" opacity="0.9">
+    <path d="M400 210v22M400 268v22M366 250h22M412 250h22"/>
+  </g>
+  <circle cx="400" cy="250" r="5" fill="#fffaf0"/>
+  <g font-family="monospace" font-weight="bold">
+    <text x="36" y="52" font-size="19" fill="#fffaf0">CAM 01 · ROBOLINK</text>
+    <circle cx="724" cy="44" r="8" fill="#e05252"/>
+    <text x="740" y="51" font-size="18" fill="#fffaf0">REC</text>
+    <text x="36" y="478" font-size="15" fill="#f3d98b">FOV 120° · AISLE A/B</text>
+  </g>
+</svg>

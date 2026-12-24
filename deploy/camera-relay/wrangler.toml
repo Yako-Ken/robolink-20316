@@ -1,0 +1,12 @@
+name = "robolink-camera-relay"
+main = "relay.js"
+compatibility_date = "2025-01-29"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "CAMERA_LINK"
+class_name = "CameraLink"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CameraLink"]

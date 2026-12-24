@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/vision/robot/:path*",
+      "destination": "https://robolink-camera-relay.yako0ae.workers.dev/api/vision/robot/:path*"
+    },
+    {
+      "source": "/api/vision/:path*",
+      "destination": "https://robolink-vercel-vision.vercel.app/api/vision/:path*"
+    }
+  ]
+}
